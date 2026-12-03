@@ -79,12 +79,12 @@ export function MixSearchPanel({
     <section
       id="mix-search-panel"
       aria-label="Wyszukiwanie emocji po składnikach w miksie"
-      className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-4"
+      className="space-y-4 rounded-2xl border border-line bg-surface/70 p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-amber-400" />
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-200">
+          <SlidersHorizontal className="h-4 w-4 text-accent-ink" />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-ink-2">
             Wyszukiwanie po składnikach miksu
           </h2>
         </div>
@@ -92,7 +92,7 @@ export function MixSearchPanel({
           <button
             type="button"
             onClick={onClearFilters}
-            className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-muted hover:bg-raised hover:text-ink"
           >
             <X className="h-3.5 w-3.5" />
             Wyczyść
@@ -102,19 +102,19 @@ export function MixSearchPanel({
 
       {/* Text search */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         <input
           type="search"
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Szukaj emocji, celu lub czasownika (np. demaskuję)..."
-          className="min-h-[44px] w-full rounded-xl border border-slate-800 bg-slate-950 pl-9 pr-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400/60 focus:outline-none"
+          className="min-h-[44px] w-full rounded-xl border border-line bg-page pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
         />
       </div>
 
       {/* Component selector chips */}
       <div className="space-y-2">
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted">
           Zaznacz składniki, które mają występować w emocji:
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -128,10 +128,10 @@ export function MixSearchPanel({
                 onClick={() => onToggleFilterEmotion(id)}
                 className={`min-h-[36px] rounded-full border px-3 py-1 text-xs font-semibold transition-all active:scale-95 ${
                   active
-                    ? "text-slate-950 border-transparent shadow-sm"
-                    : "border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700"
+                    ? "border-transparent shadow-sm"
+                    : "border-line bg-page/70 text-ink-2 hover:border-line-strong"
                 }`}
-                style={active ? { backgroundColor: meta.accentHex } : undefined}
+                style={active ? { backgroundColor: meta.accentHex, color: meta.onAccentHex, boxShadow: "0 0 0 1.5px color-mix(in srgb, var(--color-ink) 45%, transparent)" } : undefined}
               >
                 {meta.name}
                 {active && filters[id] !== "any" ? ` (${ROMAN_LEVEL[filters[id] as IntensityLevel]})` : ""}
@@ -148,14 +148,14 @@ export function MixSearchPanel({
               return (
                 <div
                   key={id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-page/80 px-3 py-2"
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="emo-dot h-3 w-3"
                       style={{ backgroundColor: meta.accentHex }}
                     />
-                    <span className="text-xs font-bold text-slate-200">{meta.name}</span>
+                    <span className="text-xs font-bold text-ink-2">{meta.name}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     {(["any", 1, 2, 3] as FilterValue[]).map((opt) => (
@@ -165,8 +165,8 @@ export function MixSearchPanel({
                         onClick={() => onSetFilterLevel(id, opt)}
                         className={`min-h-[32px] rounded-lg px-2.5 text-xs font-semibold transition-all ${
                           lvl === opt
-                            ? "bg-slate-200 text-slate-950"
-                            : "bg-slate-900 text-slate-400 hover:text-slate-200"
+                            ? "bg-ink text-page"
+                            : "bg-surface text-muted hover:text-ink"
                         }`}
                       >
                         {opt === "any" ? "Dowolne" : ROMAN_LEVEL[opt]}
@@ -196,8 +196,8 @@ export function MixSearchPanel({
             onClick={() => onKindFilterChange(k)}
             className={`min-h-[34px] rounded-lg border px-2.5 text-xs font-medium transition-all ${
               kindFilter === k
-                ? "border-amber-400/60 bg-amber-400/15 text-amber-300"
-                : "border-slate-800 bg-slate-950/50 text-slate-400 hover:text-slate-200"
+                ? "border-accent/60 bg-accent/15 text-accent-ink"
+                : "border-line bg-page/50 text-muted hover:text-ink"
             }`}
           >
             {label}
@@ -207,13 +207,13 @@ export function MixSearchPanel({
 
       {/* Results count & list */}
       <div className="space-y-2 pt-1">
-        <div className="text-xs font-medium text-slate-400">
-          Znaleziono: <span className="font-bold text-slate-200">{filtered.length}</span>{" "}
+        <div className="text-xs font-medium text-muted">
+          Znaleziono: <span className="font-bold text-ink-2">{filtered.length}</span>{" "}
           {filtered.length === 1 ? "emocję" : "emocji"}
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-800 p-6 text-center text-sm text-slate-400">
+          <div className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">
             Brak emocji spełniających wybrane kryteria. Zmień natężenie na „Dowolne” lub usuń jeden ze składników.
           </div>
         ) : (
@@ -223,13 +223,13 @@ export function MixSearchPanel({
                 key={entry.id}
                 type="button"
                 onClick={() => onOpenEmotion(entry)}
-                className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left transition-all hover:border-slate-700 active:scale-[0.99]"
+                className="flex flex-col justify-between rounded-xl border border-line bg-page/80 p-3 text-left transition-all hover:border-line-strong active:scale-[0.99]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-sm font-bold text-slate-100">{entry.pl}</span>
+                    <span className="text-sm font-bold text-ink">{entry.pl}</span>
                     {entry.plutchik.hasOppositePair && (
-                      <span className="shrink-0 rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      <span className="shrink-0 rounded-md bg-accent/15 px-1.5 py-0.5 text-xs font-semibold text-accent-ink">
                         Ambiwalencja
                       </span>
                     )}
@@ -240,10 +240,10 @@ export function MixSearchPanel({
                       return (
                         <span
                           key={c.emotion}
-                          className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-1.5 py-0.5 text-[11px] font-medium text-slate-300"
+                          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-1.5 py-0.5 text-xs font-medium text-ink-2"
                         >
                           <span
-                            className="h-1.5 w-1.5 rounded-full"
+                            className="emo-dot h-2.5 w-2.5"
                             style={{ backgroundColor: m.accentHex }}
                           />
                           {m.name} {ROMAN_LEVEL[c.level]}
@@ -252,7 +252,7 @@ export function MixSearchPanel({
                     })}
                   </div>
                 </div>
-                <p className="mt-2 line-clamp-2 text-xs text-slate-400">{entry.deepGoal}</p>
+                <p className="mt-2 line-clamp-2 text-xs text-muted">{entry.deepGoal}</p>
               </button>
             ))}
           </div>

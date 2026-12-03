@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { Compass } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Compass, Moon, Sun } from "lucide-react";
 import rawEmotions from "./data/emotions.json";
 import { AxisGrid } from "./components/AxisGrid";
 import {
@@ -21,11 +21,38 @@ import type {
 const EMOTIONS = rawEmotions as EmotionEntry[];
 const EMOTION_IDS = new Set(EMOTIONS.map((e) => e.id));
 
+type Motyw = "ciemny" | "jasny";
+const KLUCZ_MOTYWU = "kompas-motyw";
+// Kolor paska przeglądarki w telefonie = kolor tła strony (patrz index.css).
+const KOLOR_PASKA: Record<Motyw, string> = { ciemny: "#020617", jasny: "#f1f5f9" };
+
+const odczytajMotyw = (): Motyw =>
+  document.documentElement.dataset.motyw === "jasny" ? "jasny" : "ciemny";
+
 export function App() {
   const [appMode, setAppMode] = useState<AppMode>("simple");
   const [selectedAxis, setSelectedAxis] = useState<EmotionId | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<IntensityLevel>(2);
   const [cardDetailMode, setCardDetailMode] = useState<CardDetailMode>("minimum");
+  const [motyw, setMotyw] = useState<Motyw>(odczytajMotyw);
+
+  // Tryb ciemny jest domyślny; wybór jasnego zapamiętujemy w telefonie.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (motyw === "jasny") html.dataset.motyw = "jasny";
+    else delete html.dataset.motyw;
+    try {
+      localStorage.setItem(KLUCZ_MOTYWU, motyw);
+    } catch {
+      /* tryb prywatny: bez zapamiętywania */
+    }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", KOLOR_PASKA[motyw]);
+  }, [motyw]);
+
+  // Tryb Prosty = większa czcionka (html[data-tryb="prosty"] w index.css).
+  useEffect(() => {
+    document.documentElement.dataset.tryb = appMode === "simple" ? "prosty" : "zaawansowany";
+  }, [appMode]);
 
   // Advanced mode search states
   const [filters, setFilters] = useState<ComponentFilters>({});
@@ -84,35 +111,46 @@ export function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-slate-950 text-slate-100">
+    <div className="min-h-dvh bg-page text-ink">
       {/* Sticky Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400/15 text-amber-400 border border-amber-400/30">
+      <header className="sticky top-0 z-30 border-b border-line/80 bg-page/90 backdrop-blur-md">
+        {/* Telefon: tytuł i motyw w 1. rzędzie, przełącznik trybu na całą szerokość w 2. */}
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <div className="hidden h-9 w-9 shrink-0 min-[400px]:flex items-center justify-center rounded-xl bg-accent/15 text-accent-ink border border-accent/30">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-sm font-extrabold tracking-tight text-white sm:text-base">
+              <h1 className="whitespace-nowrap text-base font-extrabold tracking-tight text-ink">
                 Kompas Emocji
               </h1>
-              <p className="text-[11px] text-slate-400">Plutchik × Actioning</p>
+              <p className="text-xs text-muted">Plutchik × Actioning</p>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setMotyw((m) => (m === "ciemny" ? "jasny" : "ciemny"))}
+            aria-label={motyw === "ciemny" ? "Włącz tryb jasny" : "Włącz tryb ciemny"}
+            title={motyw === "ciemny" ? "Tryb jasny" : "Tryb ciemny"}
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-2 hover:bg-raised hover:text-ink"
+          >
+            {motyw === "ciemny" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
 
           {/* Simple / Advanced toggle */}
           <div
             role="group"
             aria-label="Tryb aplikacji"
-            className="grid grid-cols-2 rounded-xl border border-slate-800 bg-slate-900 p-1"
+            className="order-last grid w-full grid-cols-2 rounded-xl border border-line bg-surface p-1 sm:order-none sm:w-auto"
           >
             <button
               type="button"
               onClick={() => setAppMode("simple")}
               className={`min-h-[34px] rounded-lg px-3 text-xs font-bold transition-all ${
                 appMode === "simple"
-                  ? "bg-slate-100 text-slate-950 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-ink text-page shadow-sm"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Prosty
@@ -122,8 +160,8 @@ export function App() {
               onClick={() => setAppMode("advanced")}
               className={`min-h-[34px] rounded-lg px-3 text-xs font-bold transition-all ${
                 appMode === "advanced"
-                  ? "bg-amber-400 text-slate-950 shadow-sm"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-accent text-on-accent shadow-sm"
+                  : "text-muted hover:text-ink"
               }`}
             >
               Zaawansowany
@@ -145,16 +183,16 @@ export function App() {
         />
 
         {appMode === "simple" ? (
-          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-4 text-xs leading-relaxed text-slate-400">
-            <p className="font-semibold text-slate-200 mb-1">Jak korzystać na sali prób?</p>
+          <div className="rounded-2xl border border-line/80 bg-surface/40 p-4 text-xs leading-relaxed text-muted">
+            <p className="font-semibold text-ink-2 mb-1">Jak korzystać na sali prób?</p>
             <p>
-              Wybierz emocję z pary przeciwieństw, wskaż natężenie <strong className="text-slate-200">I–III</strong> i otwórz kartę. W trybie{" "}
-              <strong className="text-slate-200">Minimum</strong> dostajesz cel, wektor i czasowniki aktywne; w trybie{" "}
-              <strong className="text-amber-300">Maximum</strong> — pełne zachowania ze Słownika. Przełącz na{" "}
+              Wybierz emocję z pary przeciwieństw, wskaż natężenie <strong className="text-ink-2">I–III</strong> i otwórz kartę. W trybie{" "}
+              <strong className="text-ink-2">Minimum</strong> dostajesz cel, wektor i czasowniki aktywne; w trybie{" "}
+              <strong className="text-accent-ink">Maximum</strong> — pełne zachowania ze Słownika. Przełącz na{" "}
               <button
                 type="button"
                 onClick={() => setAppMode("advanced")}
-                className="font-bold text-amber-400 underline underline-offset-2"
+                className="font-bold text-accent-ink underline underline-offset-2"
               >
                 Tryb Zaawansowany
               </button>
@@ -176,6 +214,12 @@ export function App() {
           />
         )}
       </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto max-w-2xl px-4 py-6 text-center text-sm text-muted">
+          Twórca aplikacji: <span className="font-semibold text-ink-2">Oskar Hamerski</span>
+        </div>
+      </footer>
 
       {/* Emotion Detail Card Modal */}
       <EmotionCardModal

@@ -70,8 +70,6 @@ export interface AxisMeta {
   en: string;
   oppositeId: EmotionId;
   accentHex: string;
-  bgClass: string;
-  borderClass: string;
-  badgeClass: string;
+  onAccentHex: string;
   levels: [AxisLevelInfo, AxisLevelInfo, AxisLevelInfo];
 }

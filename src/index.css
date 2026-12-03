@@ -1,9 +1,72 @@
 @import "tailwindcss";
 
+/*
+ * Kolory interfejsu. Domyślnie tryb ciemny; tryb jasny włącza
+ * atrybut data-motyw="jasny" na <html> (przełącznik w nagłówku).
+ * Każda para tekst/tło ma kontrast co najmniej 4.5:1 (WCAG AA).
+ */
+@theme {
+  --color-page: #020617;        /* tło strony, pola wewnątrz kart */
+  --color-surface: #0f172a;     /* karty, panele */
+  --color-raised: #1e293b;      /* najechanie, wciśnięcie */
+  --color-line: #334155;        /* obramowania */
+  --color-line-strong: #64748b; /* wyraźniejsze obramowania */
+  --color-ink: #f8fafc;         /* główny tekst */
+  --color-ink-2: #e2e8f0;       /* tekst drugoplanowy */
+  --color-muted: #a5b4c8;       /* podpisy, opisy */
+
+  --color-accent: #fbbf24;      /* bursztyn: tryb Zaawansowany, Maximum */
+  --color-on-accent: #0b1120;   /* tekst na bursztynie (oba tryby) */
+  --color-accent-ink: #fcd34d;  /* bursztynowy tekst */
+
+  --color-goal: #6ee7b7;        /* Głęboki cel, eskalacja */
+  --color-vector: #67e8f9;      /* Wektor */
+  --color-verbs: #fda4af;       /* Czasowniki aktywne */
+  --color-down: #93c5fd;        /* Deeskalacja */
+  --color-heading: #c4b5fd;     /* Tytuły sekcji w trybie Maximum */
+}
+
+html[data-motyw="jasny"] {
+  --color-page: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-raised: #e2e8f0;
+  --color-line: #cbd5e1;
+  --color-line-strong: #64748b;
+  --color-ink: #0f172a;
+  --color-ink-2: #1e293b;
+  --color-muted: #475569;
+
+  --color-accent: #fbbf24;
+  --color-accent-ink: #92400e;
+
+  --color-goal: #065f46;
+  --color-vector: #155e75;
+  --color-verbs: #be123c;
+  --color-down: #1d4ed8;
+  --color-heading: #6d28d9;
+
+  color-scheme: light;
+}
+
+:root {
+  color-scheme: dark;
+  /* Smutek: oryginalny granat #1D2A44 ginie na ciemnym tle (kontrast 1.4:1),
+     więc w trybie ciemnym ten sam odcień, tylko jaśniejszy (3.8:1). */
+  --emo-smutek: #4f6ba3;
+}
+
+html[data-motyw="jasny"] {
+  --emo-smutek: #1d2a44;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+  }
+  /* Tryb Prosty: większa czcionka w całej aplikacji (także w karcie). */
+  html[data-tryb="prosty"] {
+    font-size: 112.5%;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -12,4 +75,13 @@
 
 .safe-bottom {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Kolorowa kropka emocji: cienka obwódka, żeby każdy kolor był widoczny
+   na każdym tle (granat na ciemnym, żółty i limonka na jasnym). */
+.emo-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-ink) 45%, transparent);
 }
