@@ -40,24 +40,29 @@ export function AxisGrid({
           const rowHasSelection = selectedAxis === leftId || selectedAxis === rightId;
 
           return (
-            <div key={`${leftId}-${rightId}`} className="space-y-2">
-              <div className="grid grid-cols-2 gap-2.5">
+            <div key={`${leftId}-${rightId}`}>
+              <div className="grid grid-cols-2 gap-x-2.5">
                 {[left, right].map((axis) => {
                   const isSelected = selectedAxis === axis.id;
+                  // Wspólna ramka „zakładki”: wybrany kafelek nie ma dolnej krawędzi
+                  // i zachodzi 3 px na rozwinięcie, zakrywając jego górną krawędź.
+                  // Kafelek obok dostaje odstęp od rozwinięcia (mb-2), a wybrany
+                  // rozciąga się w siatce do tej samej wysokości + 3 px.
+                  const tileShape = isSelected
+                    ? "relative z-10 -mb-[3px] rounded-b-none border-[3px] border-b-0"
+                    : `border border-l-[6px] border-line hover:border-line-strong active:scale-[0.98] ${
+                        rowHasSelection ? "mb-2" : ""
+                      }`;
                   return (
                     <button
                       key={axis.id}
                       type="button"
                       onClick={() => onSelectTile(axis.id)}
                       aria-pressed={isSelected}
-                      className={`group relative flex min-h-[80px] flex-col justify-between overflow-hidden rounded-2xl border-l-[6px] p-3.5 text-left transition-all active:scale-[0.98] ${
-                        isSelected
-                          ? "border-[3px] border-l-[6px] shadow-lg"
-                          : "border border-l-[6px] border-line hover:border-line-strong"
-                      }`}
+                      className={`group relative flex min-h-[80px] flex-col justify-between overflow-hidden rounded-2xl p-3.5 text-left transition-colors ${tileShape}`}
                       style={{
                         // Pasek z lewej w kolorze emocji + delikatne podbarwienie tła.
-                        // Wybrany kafelek: cała ramka w kolorze emocji (jak jego rozwinięcie).
+                        // Wybrany kafelek: ramka w kolorze emocji, wspólna z rozwinięciem.
                         ...(isSelected
                           ? { borderColor: axis.accentHex }
                           : { borderLeftColor: axis.accentHex }),
@@ -88,8 +93,13 @@ export function AxisGrid({
 
               {rowHasSelection && activeAxisMeta && activeLevelInfo && (
                 <div
-                  className="rounded-2xl border-[3px] bg-surface p-3.5 shadow-xl transition-all"
-                  style={{ borderColor: activeAxisMeta.accentHex }}
+                  className={`rounded-2xl border-[3px] p-3.5 shadow-lg ${
+                    selectedAxis === leftId ? "rounded-tl-none" : "rounded-tr-none"
+                  }`}
+                  style={{
+                    borderColor: activeAxisMeta.accentHex,
+                    backgroundColor: `color-mix(in srgb, ${activeAxisMeta.accentHex} 18%, var(--color-surface))`,
+                  }}
                 >
                   <div className="flex items-center justify-between gap-2 mb-2.5">
                     <div className="flex items-center gap-2">

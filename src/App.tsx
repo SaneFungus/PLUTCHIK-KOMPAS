@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Compass, Moon, Sun } from "lucide-react";
+import { CircleHelp, Compass, Moon, Sun, Wind } from "lucide-react";
 import rawEmotions from "./data/emotions.json";
 import { AxisGrid } from "./components/AxisGrid";
 import {
@@ -9,6 +9,8 @@ import {
   type KindFilter,
 } from "./components/MixSearchPanel";
 import { EmotionCardModal } from "./components/EmotionCardModal";
+import { AboutPage } from "./components/AboutPage";
+import { RelaxPage } from "./components/RelaxPage";
 import { useCardRoute } from "./useCardRoute";
 import type {
   AppMode,
@@ -20,6 +22,10 @@ import type {
 
 const EMOTIONS = rawEmotions as EmotionEntry[];
 const EMOTION_IDS = new Set(EMOTIONS.map((e) => e.id));
+// Strony z własnym adresem (#o-aplikacji, #relaks), obok kart emocji.
+const PAGE_ABOUT = "o-aplikacji";
+const PAGE_RELAX = "relaks";
+const PAGE_IDS = new Set([PAGE_ABOUT, PAGE_RELAX]);
 
 type Motyw = "ciemny" | "jasny";
 const KLUCZ_MOTYWU = "kompas-motyw";
@@ -59,7 +65,7 @@ export function App() {
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
 
-  const isValidId = useCallback((id: string) => EMOTION_IDS.has(id), []);
+  const isValidId = useCallback((id: string) => EMOTION_IDS.has(id) || PAGE_IDS.has(id), []);
   const card = useCardRoute(isValidId);
 
   const activeEmotion = useMemo(
@@ -115,19 +121,38 @@ export function App() {
       {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 border-b border-line/80 bg-page/90 backdrop-blur-md">
         {/* Telefon: tytuł i motyw w 1. rzędzie, przełącznik trybu na całą szerokość w 2. */}
-        <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-3">
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center gap-x-2 gap-y-2.5 px-4 py-3">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <div className="hidden h-9 w-9 shrink-0 min-[400px]:flex items-center justify-center rounded-xl bg-accent/15 text-accent-ink border border-accent/30">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="whitespace-nowrap text-base font-extrabold tracking-tight text-ink">
+              <h1 className="text-base font-extrabold leading-tight tracking-tight text-ink">
                 Kompas Emocji
               </h1>
               <p className="text-xs text-muted">Plutchik × Actioning</p>
             </div>
           </div>
 
+          <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => card.open(PAGE_RELAX)}
+            title="Relaks: wyjście z emocji i oddech 4 × 4"
+            className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-line bg-surface px-2 text-sm font-bold text-ink-2 hover:bg-raised hover:text-ink"
+          >
+            <Wind className="h-5 w-5 shrink-0" />
+            Relaks
+          </button>
+          <button
+            type="button"
+            onClick={() => card.open(PAGE_ABOUT)}
+            aria-label="O aplikacji"
+            title="O aplikacji"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-2 hover:bg-raised hover:text-ink"
+          >
+            <CircleHelp className="h-5 w-5" />
+          </button>
           <button
             type="button"
             onClick={() => setMotyw((m) => (m === "ciemny" ? "jasny" : "ciemny"))}
@@ -137,6 +162,7 @@ export function App() {
           >
             {motyw === "ciemny" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </button>
+          </div>
 
           {/* Simple / Advanced toggle */}
           <div
@@ -216,10 +242,15 @@ export function App() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto max-w-2xl px-4 py-6 text-center text-sm text-muted">
-          Twórca aplikacji: <span className="font-semibold text-ink-2">Oskar Hamerski</span>
-        </div>
+        <p className="mx-auto max-w-2xl px-4 py-6 text-center text-sm text-muted">
+          © 2026 Oskar Hamerski · Materiał edukacyjny do użytku na zajęciach akademickich
+        </p>
       </footer>
+
+      {card.activeId === PAGE_ABOUT && (
+        <AboutPage emotionCount={EMOTIONS.length} onClose={card.close} />
+      )}
+      {card.activeId === PAGE_RELAX && <RelaxPage onClose={card.close} />}
 
       {/* Emotion Detail Card Modal */}
       <EmotionCardModal

@@ -231,9 +231,7 @@ export function EmotionCardModal({
 
         {/* Scrollable body */}
         <div key={emotion.id} className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
-          {detailMode === "minimum" && (
-          <>
-          {/* Plutchik composition */}
+          {/* Skład emocji (Plutchik) — na początku karty w obu trybach */}
           <div className="space-y-2 rounded-2xl border border-line bg-surface/60 p-4">
             <div className="flex flex-wrap items-center gap-1.5">
               {emotion.plutchik.components.map((c) => {
@@ -261,6 +259,8 @@ export function EmotionCardModal({
             <p className="text-xs leading-relaxed text-muted">{emotion.plutchik.mixNote}</p>
           </div>
 
+          {detailMode === "minimum" && (
+          <>
           {/* MINIMUM CORE: Deep Goal + Vector + Action Verbs */}
           <div className="rounded-2xl border border-goal/40 bg-goal/10 p-4">
             <div className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-goal">
