@@ -26,7 +26,7 @@ export const AXES: Record<EmotionId, AxisMeta> = {
     borderClass: "border-blue-400/40",
     badgeClass: "bg-blue-500/20 text-blue-800 dark:text-blue-200 border-blue-400/40",
     levels: [
-      { level: 1, roman: "I", label: "Przygnębienie / Zaduma", targetId: "przygniebienie" },
+      { level: 1, roman: "I", label: "Przygnębienie / Zaduma", targetId: "przygnebienie" },
       { level: 2, roman: "II", label: "Smutek", targetId: "smutek" },
       { level: 3, roman: "III", label: "Żałoba / Depresja", targetId: "zaloba" },
     ],
