@@ -150,7 +150,7 @@ export function App() {
               >
                 Tryb Zaawansowany
               </button>
-              , aby przeszukiwać wszystkie 137 stanów po składnikach miksu.
+              , aby przeszukiwać wszystkie {EMOTIONS.length} stanów po składnikach miksu.
             </p>
           </div>
         ) : (

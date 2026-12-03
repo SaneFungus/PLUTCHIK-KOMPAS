@@ -12,7 +12,7 @@ export const AXES: Record<EmotionId, AxisMeta> = {
     badgeClass: "bg-amber-400/20 text-amber-800 dark:text-amber-200 border-amber-400/40",
     levels: [
       { level: 1, roman: "I", label: "Pogoda ducha", targetId: "plutchik-pogoda-ducha" },
-      { level: 2, roman: "II", label: "Satysfakcja / Radość", targetId: "satysfakcja" },
+      { level: 2, roman: "II", label: "Szczęście / Radość", targetId: "szczescie" },
       { level: 3, roman: "III", label: "Euforia", targetId: "euforia" },
     ],
   },
@@ -26,7 +26,7 @@ export const AXES: Record<EmotionId, AxisMeta> = {
     borderClass: "border-blue-400/40",
     badgeClass: "bg-blue-500/20 text-blue-800 dark:text-blue-200 border-blue-400/40",
     levels: [
-      { level: 1, roman: "I", label: "Zaduma", targetId: "plutchik-zaduma" },
+      { level: 1, roman: "I", label: "Przygnębienie / Zaduma", targetId: "przygniebienie" },
       { level: 2, roman: "II", label: "Smutek", targetId: "smutek" },
       { level: 3, roman: "III", label: "Żałoba / Depresja", targetId: "zaloba" },
     ],

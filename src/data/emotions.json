@@ -287,11 +287,11 @@
     "en": "Powerlessness",
     "sourceFile": "Bezsilność (Powerlessness).md",
     "plutchik": {
-      "key": "FEAR:2+SADNESS:2",
+      "key": "FEAR:1+SADNESS:2",
       "components": [
         {
           "emotion": "FEAR",
-          "level": 2
+          "level": 1
         },
         {
           "emotion": "SADNESS",
@@ -300,7 +300,7 @@
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Rozpacz (Strach + Smutek): poczucie całkowitego braku wpływu i zasobów."
+      "mixNote": "Ciężar wyczerpania i pustki (Smutek II) z podprogowym unikaniem i kuleniem się (Niepokój I)."
     },
     "deepGoal": "Przetrwać przytłoczenie lub wymusić ratunek z zewnątrz, bo własne siły zawiodły.",
     "vector": "W DÓŁ / ZAPADAJĄCY SIĘ (ciężar w kolanach, wycofanie ramion)",
@@ -570,14 +570,14 @@
     "en": "Moody",
     "sourceFile": "Chwiejność nastroju (Moody).md",
     "plutchik": {
-      "key": "ANGER:1+JOY:1+SADNESS:1",
+      "key": "ANGER:1+FEAR:1+SADNESS:1",
       "components": [
         {
           "emotion": "ANGER",
           "level": 1
         },
         {
-          "emotion": "JOY",
+          "emotion": "FEAR",
           "level": 1
         },
         {
@@ -587,7 +587,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": true,
-      "mixNote": "Niestabilna triada z parą przeciwieństw (Radość + Smutek + Irytacja): wahadło impulsów."
+      "mixNote": "Niestabilna triada napięcia: drażliwość (Gniew I) + nerwowe roztrzęsienie (Strach I) + płaczliwość (Smutek I)."
     },
     "deepGoal": "Rozładować wewnętrzne napięcie, zanim środowisko wyczuje brak kontroli.",
     "vector": "ZMIENNY / SZARPANY (nagłe zbliżenia i gwałtowne wycofania)",
@@ -856,7 +856,7 @@
     "en": "Wariness",
     "sourceFile": "Czujna nieufność (Wariness).md",
     "plutchik": {
-      "key": "ANTICIPATION:2+FEAR:2",
+      "key": "ANTICIPATION:2+FEAR:1",
       "components": [
         {
           "emotion": "ANTICIPATION",
@@ -864,12 +864,12 @@
         },
         {
           "emotion": "FEAR",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Lęk (Oczekiwanie + Strach): skanowanie otoczenia w poszukiwaniu nadchodzącego ciosu."
+      "mixNote": "Skanowanie i przewidywanie scenariuszy (Oczekiwanie II) z podprogową obawą (Strach I); eskaluje do Lęku."
     },
     "deepGoal": "Wykryć zagrożenie ułamek sekundy przed tym, jak partner zada cios.",
     "vector": "W TYŁ / SKANUJĄCY (gotowość do uniku, napięte peryferie)",
@@ -995,24 +995,20 @@
     "en": "Sappy",
     "sourceFile": "Czułostkowość (Sappy).md",
     "plutchik": {
-      "key": "JOY:2+SADNESS:1+TRUST:2",
+      "key": "JOY:2+TRUST:2",
       "components": [
         {
           "emotion": "JOY",
           "level": 2
         },
         {
-          "emotion": "SADNESS",
-          "level": 1
-        },
-        {
           "emotion": "TRUST",
           "level": 2
         }
       ],
-      "kind": "triad",
-      "hasOppositePair": true,
-      "mixNote": "Słodko-gorzka miłość z nutą melancholii: nadmiar ciepła rozlewający się ponad sytuację."
+      "kind": "dyad",
+      "hasOppositePair": false,
+      "mixNote": "Wylewna, przesadna Miłość (Radość II + Zaufanie II) bez domieszki smutku — łzy są tu łzami szczęścia."
     },
     "deepGoal": "Zatrzymać chwilę bliskości i zmusić partnera do odwzajemnienia czułości.",
     "vector": "DO PARTNERA / OTULAJĄCY (miękki, lepki kontakt, skracanie dystansu)",
@@ -2525,7 +2521,7 @@
     "en": "Hysteria",
     "sourceFile": "Histeria (Hysteria).md",
     "plutchik": {
-      "key": "ANGER:2+FEAR:3+SURPRISE:2",
+      "key": "ANGER:2+FEAR:3+SADNESS:2+SURPRISE:2",
       "components": [
         {
           "emotion": "ANGER",
@@ -2536,13 +2532,17 @@
           "level": 3
         },
         {
+          "emotion": "SADNESS",
+          "level": 2
+        },
+        {
           "emotion": "SURPRISE",
           "level": 2
         }
       ],
-      "kind": "triad",
+      "kind": "quad",
       "hasOppositePair": true,
-      "mixNote": "Przeciążenie systemu (Przerażenie + Gniew + Szok, para przeciwieństw Strach+Gniew): utrata hamulców."
+      "mixNote": "Przeciążenie całego systemu (Przerażenie III + Gniew II + Smutek II + Zaskoczenie II): utrata hamulców, szloch i miotanie się."
     },
     "deepGoal": "Natychmiast przerwać sytuację nie do zniesienia poprzez krzyk lub wybuch.",
     "vector": "CHAOTYCZNY / ROZPRZESTRZENIAJĄCY SIĘ (brak centrum, gwałtowne gesty)",
@@ -2795,24 +2795,24 @@
     "en": "Pity",
     "sourceFile": "Litość (Pity).md",
     "plutchik": {
-      "key": "DISGUST:1+SADNESS:2+TRUST:1",
+      "key": "DISGUST:1+FEAR:1+SADNESS:1",
       "components": [
         {
           "emotion": "DISGUST",
           "level": 1
         },
         {
-          "emotion": "SADNESS",
-          "level": 2
+          "emotion": "FEAR",
+          "level": 1
         },
         {
-          "emotion": "TRUST",
+          "emotion": "SADNESS",
           "level": 1
         }
       ],
       "kind": "triad",
-      "hasOppositePair": true,
-      "mixNote": "Smutek wobec cudzego losu z domieszką dystansu/wyższości (para przeciwieństw Zaufanie+Wstręt)."
+      "hasOppositePair": false,
+      "mixNote": "Dystansowy dyskomfort wobec cudzego cierpienia (Smutek I + Niesmak I) z lękiem, że samego spotka podobny los (Strach I)."
     },
     "deepGoal": "Okazać współczucie z bezpiecznej wysokości, zachowując dystans od cudzego nieszczęścia.",
     "vector": "Z GÓRY W DÓŁ (pochylenie z zachowaniem dystansu)",
@@ -3802,10 +3802,14 @@
     "en": "Disbelief",
     "sourceFile": "Niedowierzanie (Disbelief).md",
     "plutchik": {
-      "key": "DISGUST:1+SURPRISE:2",
+      "key": "ANGER:1+ANTICIPATION:1+SURPRISE:2",
       "components": [
         {
-          "emotion": "DISGUST",
+          "emotion": "ANGER",
+          "level": 1
+        },
+        {
+          "emotion": "ANTICIPATION",
           "level": 1
         },
         {
@@ -3813,9 +3817,9 @@
           "level": 2
         }
       ],
-      "kind": "dyad",
-      "hasOppositePair": false,
-      "mixNote": "Szok połączony z odrzuceniem faktu (Zaskoczenie + Niesmak): umysł stawia tamę prawdzie."
+      "kind": "triad",
+      "hasOppositePair": true,
+      "mixNote": "Szok (Zaskoczenie II) połączony z poznawczym sprzeciwem (Gniew I) i szukaniem potwierdzenia/kontrargumentów (Oczekiwanie I)."
     },
     "deepGoal": "Zatrzymać informację, która burzy dotychczasowy porządek.",
     "vector": "ODRZUT W TYŁ / ZASTYGNIĘCIE (uniesione brwi, półotwarte usta)",
@@ -4683,11 +4687,11 @@
     "en": "Fearlessness",
     "sourceFile": "Nieustraszoność (Fearlessness).md",
     "plutchik": {
-      "key": "ANGER:2+ANTICIPATION:2+TRUST:2",
+      "key": "ANGER:1+ANTICIPATION:2+TRUST:2",
       "components": [
         {
           "emotion": "ANGER",
-          "level": 2
+          "level": 1
         },
         {
           "emotion": "ANTICIPATION",
@@ -4700,7 +4704,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Odwaga i pewność (Zaufanie + Gniew + Czujność): pełne wejście w zagrożenie bez cofania się."
+      "mixNote": "Odwaga oparta na spokoju i samoakceptacji (Zaufanie II + Oczekiwanie II) z opanowanym oporem i gotowością konfrontacji (Gniew I)."
     },
     "deepGoal": "Stanąć naprzeciw największego zagrożenia i narzucić mu własne warunki.",
     "vector": "PROSTO W OGIEŃ / STABILNY (otwarta klatka, niski środek ciężkości)",
@@ -4824,8 +4828,12 @@
     "en": "Dissatisfaction",
     "sourceFile": "Niezadowolenie (Dissatisfaction).md",
     "plutchik": {
-      "key": "DISGUST:1+SADNESS:1",
+      "key": "ANGER:1+DISGUST:1+SADNESS:1",
       "components": [
+        {
+          "emotion": "ANGER",
+          "level": 1
+        },
         {
           "emotion": "DISGUST",
           "level": 1
@@ -4835,9 +4843,9 @@
           "level": 1
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Łagodny Żal/Wyrzut (Znudzenie/Niesmak + Zaduma): rozdźwięk między oczekiwaniem a rzeczywistością."
+      "mixNote": "Niesmak (Wstręt I) i przygnębienie (Smutek I) z wyraźnym tarciem i żądaniem poprawek (Gniew I)."
     },
     "deepGoal": "Zasygnalizować brak satysfakcji i skłonić partnera do poprawy oferty.",
     "vector": "WYCOFANY / CHŁODNY (ściągnięte usta, brak entuzjazmu)",
@@ -4975,7 +4983,7 @@
     "en": "Nostalgia",
     "sourceFile": "Nostalgia (Nostalgia).md",
     "plutchik": {
-      "key": "JOY:1+SADNESS:2",
+      "key": "JOY:1+SADNESS:1",
       "components": [
         {
           "emotion": "JOY",
@@ -4983,12 +4991,12 @@
         },
         {
           "emotion": "SADNESS",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": true,
-      "mixNote": "Słodko-gorzka diada przeciwieństw (Pogoda ducha + Smutek): czułość wobec tego, co minęło."
+      "mixNote": "Słodko-gorzka diada przeciwieństw poziomu I (Pogoda ducha I + Zaduma I): ciepłe, rozrzewnione wspominanie."
     },
     "deepGoal": "Przywołać utraconą wspólnotę lub bezpieczeństwo, by ukoić obecny brak.",
     "vector": "DO WEWNĄTRZ / W PRZESZŁOŚĆ (miękkie spojrzenie poza partnera)",
@@ -5118,20 +5126,20 @@
     "en": "Apprehension",
     "sourceFile": "Obawa (Apprehension).md",
     "plutchik": {
-      "key": "ANTICIPATION:1+FEAR:2",
+      "key": "ANTICIPATION:2+FEAR:1",
       "components": [
         {
           "emotion": "ANTICIPATION",
-          "level": 1
+          "level": 2
         },
         {
           "emotion": "FEAR",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Przewidywanie nadciągającej szkody (Strach + Oczekiwanie): napięcie przed ciosem."
+      "mixNote": "Aktywne przewidywanie przeszkód i planowanie (Oczekiwanie II) przy wstępnym napięciu lękowym (Strach I)."
     },
     "deepGoal": "Zminimalizować stratę lub wycofać się z pola rażenia zawczasu.",
     "vector": "W TYŁ / GOTOWY DO UNIKU (napięty brzuch, cofnięty ciężar)",
@@ -5835,15 +5843,15 @@
     "en": "Paranoia",
     "sourceFile": "Paranoja (Paranoia).md",
     "plutchik": {
-      "key": "ANTICIPATION:3+DISGUST:1+FEAR:3",
+      "key": "ANGER:1+ANTICIPATION:3+FEAR:3",
       "components": [
+        {
+          "emotion": "ANGER",
+          "level": 1
+        },
         {
           "emotion": "ANTICIPATION",
           "level": 3
-        },
-        {
-          "emotion": "DISGUST",
-          "level": 1
         },
         {
           "emotion": "FEAR",
@@ -5851,8 +5859,8 @@
         }
       ],
       "kind": "triad",
-      "hasOppositePair": false,
-      "mixNote": "Skrajna Czujność + Przerażenie + Wstręt: każdy gest partnera jest czytany jako spisek."
+      "hasOppositePair": true,
+      "mixNote": "Skrajna Czujność (III) i Przerażenie (III) z wrogą gotowością bojową i oskarżaniem (Gniew I)."
     },
     "deepGoal": "Zdemaskować ukryty spisek i nikomu nie dać się zaskoczyć.",
     "vector": "OBRONNY / OKRĘŻNY (kontrola pleców, podejrzliwe skanowanie)",
@@ -6142,20 +6150,24 @@
     "en": "Confidence",
     "sourceFile": "Pewność siebie (Confidence).md",
     "plutchik": {
-      "key": "JOY:2+TRUST:2",
+      "key": "ANGER:1+JOY:1+TRUST:2",
       "components": [
         {
+          "emotion": "ANGER",
+          "level": 1
+        },
+        {
           "emotion": "JOY",
-          "level": 2
+          "level": 1
         },
         {
           "emotion": "TRUST",
           "level": 2
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Spokojna siła sprawcza (Radość + Zaufanie skierowane też do własnych zasobów)."
+      "mixNote": "Głęboka wiara w siebie (Zaufanie II) + swoboda (Radość I) + sprawczy komponent statusu i przewodzenia (Gniew I)."
     },
     "deepGoal": "Zająć swoje miejsce w przestrzeni i działać swobodnie bez proszenia o zgodę.",
     "vector": "OTWARTY / ZAKORZENIONY (swobodny oddech, stabilny pion)",
@@ -6422,11 +6434,11 @@
     "en": "Valued",
     "sourceFile": "Poczucie bycia docenionym (Valued).md",
     "plutchik": {
-      "key": "JOY:2+TRUST:2",
+      "key": "JOY:1+TRUST:2",
       "components": [
         {
           "emotion": "JOY",
-          "level": 2
+          "level": 1
         },
         {
           "emotion": "TRUST",
@@ -6435,7 +6447,7 @@
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Ciepła wymiana (Radość + Zaufanie): potwierdzenie własnej wartości w oczach partnera."
+      "mixNote": "Bezpieczna przynależność i lojalność (Zaufanie II) połączone z pogodą ducha i rozluźnieniem (Radość I)."
     },
     "deepGoal": "Przyjąć uznanie i pogłębić wzajemną więź w bezpiecznej przestrzeni.",
     "vector": "OTWARTY / DO PARTNERA (ciepły wzrok, rozluźniona postawa)",
@@ -6855,10 +6867,14 @@
     "en": "Defeat",
     "sourceFile": "Poczucie porażki (Defeat).md",
     "plutchik": {
-      "key": "ANGER:1+SADNESS:3",
+      "key": "DISGUST:1+FEAR:1+SADNESS:3",
       "components": [
         {
-          "emotion": "ANGER",
+          "emotion": "DISGUST",
+          "level": 1
+        },
+        {
+          "emotion": "FEAR",
           "level": 1
         },
         {
@@ -6866,9 +6882,9 @@
           "level": 3
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Rozpacz po przegranej walce (Smutek III + resztka bezsilnego Gniewu)."
+      "mixNote": "Głębokie załamanie (Smutek III) z lękiem przed oceną i chęcią ucieczki (Strach I) oraz wstydem (Wstręt I)."
     },
     "deepGoal": "Złożyć broń i przetrwać upokorzenie przegranej.",
     "vector": "OPADAJĄCY / ZŁAMANY (opadnięte ramiona, wydech bez dna)",
@@ -7294,10 +7310,10 @@
     "en": "Neglected",
     "sourceFile": "Poczucie zaniedbania (Neglected).md",
     "plutchik": {
-      "key": "ANGER:1+SADNESS:2",
+      "key": "FEAR:1+SADNESS:2",
       "components": [
         {
-          "emotion": "ANGER",
+          "emotion": "FEAR",
           "level": 1
         },
         {
@@ -7307,7 +7323,7 @@
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Smutek opuszczenia z nutą cichego żalu i złości: brak troski ze strony ważnej osoby."
+      "mixNote": "Smutek opuszczenia (Smutek II) sprzężony z lękiem przed odrzuceniem i chodzeniem na paluszkach (Strach I)."
     },
     "deepGoal": "Przyciągnąć uwagę partnera i wymusić należną obecność.",
     "vector": "ODSUNIĘTY / CZEKAJĄCY (skulenie, spojrzenia z ukosa)",
@@ -7596,15 +7612,15 @@
     "en": "Suspicion",
     "sourceFile": "Podejrzliwość (Suspicion).md",
     "plutchik": {
-      "key": "ANTICIPATION:2+DISGUST:1+FEAR:2",
+      "key": "ANGER:1+ANTICIPATION:2+FEAR:2",
       "components": [
+        {
+          "emotion": "ANGER",
+          "level": 1
+        },
         {
           "emotion": "ANTICIPATION",
           "level": 2
-        },
-        {
-          "emotion": "DISGUST",
-          "level": 1
         },
         {
           "emotion": "FEAR",
@@ -7612,8 +7628,8 @@
         }
       ],
       "kind": "triad",
-      "hasOppositePair": false,
-      "mixNote": "Czujność + Strach + domieszka Niesmaku: wyczucie fałszu pod powierzchnią."
+      "hasOppositePair": true,
+      "mixNote": "Śledzenie i ważenie dowodów (Oczekiwanie II) + lękowe napięcie (Strach II) + gotowość konfrontacyjna i tarcie (Gniew I)."
     },
     "deepGoal": "Zdemaskować ukryty motyw partnera i nie dać się wyprowadzić w pole.",
     "vector": "SKANUJĄCY / Z DYSTANSEM (zwężone powieki, uważne słuchanie podtekstu)",
@@ -8914,16 +8930,16 @@
     "en": "Somberness",
     "sourceFile": "Przygnębienie (Somberness).md",
     "plutchik": {
-      "key": "SADNESS:2",
+      "key": "SADNESS:1",
       "components": [
         {
           "emotion": "SADNESS",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "primary",
       "hasOppositePair": false,
-      "mixNote": "Środkowy poziom osi Smutku (Smutek II): ciężar straty i spadek energii."
+      "mixNote": "Pierwszy stopień osi Smutku (Przygnębienie / Zaduma — Smutek I): posępna cisza, wzrok do wewnątrz, powolny oddech."
     },
     "deepGoal": "Wycofać się ze zgiełku i przeżyć brak lub zawód bez udawania siły.",
     "vector": "W DÓŁ / CIĘŻKI (powolny wydech, opadające kąciki ust i barki)",
@@ -10314,24 +10330,24 @@
     "en": "Smugness",
     "sourceFile": "Samozadowolenie (Smugness).md",
     "plutchik": {
-      "key": "ANGER:1+JOY:2+TRUST:1",
+      "key": "ANGER:1+DISGUST:1+JOY:2",
       "components": [
         {
           "emotion": "ANGER",
           "level": 1
         },
         {
-          "emotion": "JOY",
-          "level": 2
+          "emotion": "DISGUST",
+          "level": 1
         },
         {
-          "emotion": "TRUST",
-          "level": 1
+          "emotion": "JOY",
+          "level": 2
         }
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Duma z domieszką poczucia nietykalności: pełne przekonanie o swojej wyższości."
+      "mixNote": "Rozpierająca radość z własnej przewagi (Radość II) połączona z dominacją (Gniew I) i wyższościowym lekceważeniem (Wstręt I)."
     },
     "deepGoal": "Nacieszyć się własną przewagą i dać innym do zrozumienia, że nie muszą się wysilać.",
     "vector": "OPARTY DO TYŁU / ROZSIEDZIONY (szeroka postawa, pobłażliwy uśmiech)",
@@ -10450,16 +10466,24 @@
     "en": "Satisfaction",
     "sourceFile": "Satysfakcja (Satisfaction).md",
     "plutchik": {
-      "key": "JOY:2",
+      "key": "ANGER:1+JOY:1+TRUST:1",
       "components": [
         {
+          "emotion": "ANGER",
+          "level": 1
+        },
+        {
           "emotion": "JOY",
-          "level": 2
+          "level": 1
+        },
+        {
+          "emotion": "TRUST",
+          "level": 1
         }
       ],
-      "kind": "primary",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Radość spełnienia (Radość II): spokojne nasycenie po dobrze wykonanym zadaniu."
+      "mixNote": "Spokojna radość ze spełnienia (Radość I) + komponent statusu i kontroli (Gniew I) + dzielenie chwili z innymi (Zaufanie I)."
     },
     "deepGoal": "Utrwalić owoc własnego wysiłku i podzielić się spokojem sukcesu.",
     "vector": "ROZLUŹNIONY / STABILNY (pełny wydech, otwarta klatka)",
@@ -11283,20 +11307,16 @@
     "en": "Happiness",
     "sourceFile": "Szczęście (Happiness).md",
     "plutchik": {
-      "key": "JOY:2+TRUST:1",
+      "key": "JOY:2",
       "components": [
         {
           "emotion": "JOY",
           "level": 2
-        },
-        {
-          "emotion": "TRUST",
-          "level": 1
         }
       ],
-      "kind": "dyad",
+      "kind": "primary",
       "hasOppositePair": false,
-      "mixNote": "Pełna Radość z ufnością wobec świata: stan dobrostanu."
+      "mixNote": "Centralny punkt osi Radości (Radość II): czysta ekspansja w górę i na zewnątrz, lekkość i ciepło bez ciężaru statusu."
     },
     "deepGoal": "Dzielić dobrą energię i wzmacniać więź z otoczeniem.",
     "vector": "OTWARTY / W GÓRĘ (promienny kontakt, swoboda ruchu)",
@@ -11749,8 +11769,12 @@
     "en": "Concern",
     "sourceFile": "Troska (Concern).md",
     "plutchik": {
-      "key": "FEAR:1+TRUST:2",
+      "key": "ANTICIPATION:1+FEAR:1+TRUST:2",
       "components": [
+        {
+          "emotion": "ANTICIPATION",
+          "level": 1
+        },
         {
           "emotion": "FEAR",
           "level": 1
@@ -11760,9 +11784,9 @@
           "level": 2
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Ciepłe Zaufanie z nutą Niepokoju o los drugiego człowieka."
+      "mixNote": "Ciepłe oddanie (Zaufanie II) z wybieganiem naprzód ku konsekwencjom (Oczekiwanie I) i cieniem obawy o bliskiego (Strach I)."
     },
     "deepGoal": "Zabezpieczyć partnera przed szkodą i otoczyć go ochroną.",
     "vector": "DO PARTNERA / OSŁANIAJĄCY (pochylenie, uważne dłonie)",
@@ -12041,7 +12065,7 @@
     "en": "Wistful",
     "sourceFile": "Tęskna zaduma (Wistful).md",
     "plutchik": {
-      "key": "ANTICIPATION:1+JOY:1+SADNESS:2",
+      "key": "ANTICIPATION:1+JOY:1+SADNESS:1",
       "components": [
         {
           "emotion": "ANTICIPATION",
@@ -12053,12 +12077,12 @@
         },
         {
           "emotion": "SADNESS",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "triad",
       "hasOppositePair": true,
-      "mixNote": "Smutek + słodkie wspomnienie + ciche Oczekiwanie niemożliwej zmiany."
+      "mixNote": "Subtelna triada poziomu I: nuta smutku (Smutek I) + ciepłe wspomnienie (Radość I) + ciche wyczekiwanie zmiany (Oczekiwanie I)."
     },
     "deepGoal": "Podtrzymać marzenie o innym życiu, nawet jeśli wydaje się nieosiągalne.",
     "vector": "W DAL / SPOWOLNIONY (wzrok poza salę, miękki wydech)",
@@ -12320,10 +12344,10 @@
     "en": "Homesick",
     "sourceFile": "Tęsknota za domem (Homesick).md",
     "plutchik": {
-      "key": "FEAR:1+SADNESS:2+TRUST:1",
+      "key": "ANTICIPATION:1+SADNESS:2+TRUST:1",
       "components": [
         {
-          "emotion": "FEAR",
+          "emotion": "ANTICIPATION",
           "level": 1
         },
         {
@@ -12337,7 +12361,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Smutek rozłąki z poczuciem utraty bezpiecznej bazy (Zaufanie + Niepokój)."
+      "mixNote": "Smutek rozłąki (Smutek II) z przywiązaniem do bezpiecznej bazy (Zaufanie I) i odliczaniem do powrotu (Oczekiwanie I)."
     },
     "deepGoal": "Wrócić do swoich lub odtworzyć bezpieczne gniazdo na obczyźnie.",
     "vector": "DO WEWNĄTRZ / KURCZĄCY SIĘ (obejmowanie samego siebie, szukanie znajomych śladów)",
@@ -12620,7 +12644,7 @@
     "en": "Relief",
     "sourceFile": "Ulga (Relief).md",
     "plutchik": {
-      "key": "FEAR:1+JOY:2",
+      "key": "FEAR:1+JOY:1",
       "components": [
         {
           "emotion": "FEAR",
@@ -12628,12 +12652,12 @@
         },
         {
           "emotion": "JOY",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Zwycięstwo Radości nad ustępującym Strachem: nagły spadek napięcia."
+      "mixNote": "Nagłe opadnięcie napięcia: ustępujący niepokój (Strach I) przechodzący w spokojny wydech i pogodę ducha (Radość I)."
     },
     "deepGoal": "Wypuścić skumulowane napięcie i wrócić do bezpiecznej równowagi.",
     "vector": "OPADAJĄCY Z ROZLUŹNIENIEM (głęboki wydech, ugięcie kolan)",
@@ -12756,20 +12780,24 @@
     "en": "Elation",
     "sourceFile": "Uniesienie (Elation).md",
     "plutchik": {
-      "key": "ANTICIPATION:2+JOY:3",
+      "key": "JOY:3+SURPRISE:1+TRUST:1",
       "components": [
-        {
-          "emotion": "ANTICIPATION",
-          "level": 2
-        },
         {
           "emotion": "JOY",
           "level": 3
+        },
+        {
+          "emotion": "SURPRISE",
+          "level": 1
+        },
+        {
+          "emotion": "TRUST",
+          "level": 1
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Ekstaza + Oczekiwanie: euforyczny wzlot ponad codzienność."
+      "mixNote": "Euforyczny szczyt (Radość III) połączony z zachwyconym niedowierzaniem (Zaskoczenie I) i potrzebą jedności z ludźmi (Zaufanie I)."
     },
     "deepGoal": "Wciągnąć cały świat w swoje święto i nie pozwolić zejść w dół.",
     "vector": "W GÓRĘ / PORYWAJĄCY (wysokie centrum, szeroki gest)",
@@ -12892,14 +12920,14 @@
     "en": "Humiliation",
     "sourceFile": "Upokorzenie (Humiliation).md",
     "plutchik": {
-      "key": "ANGER:1+DISGUST:2+SADNESS:3",
+      "key": "DISGUST:2+FEAR:2+SADNESS:3",
       "components": [
         {
-          "emotion": "ANGER",
-          "level": 1
+          "emotion": "DISGUST",
+          "level": 2
         },
         {
-          "emotion": "DISGUST",
+          "emotion": "FEAR",
           "level": 2
         },
         {
@@ -12909,7 +12937,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Głęboki Wstyd + Rozpacz + bezsilna złość: zdeptanie godności na oczach innych."
+      "mixNote": "Skrajny ból utraty godności (Smutek III) + wstręt do siebie/sytuacji (Wstręt II) + silny lęk i potrzeba ucieczki (Strach II)."
     },
     "deepGoal": "Schować się pod ziemię lub odegrać za odebranie twarzy.",
     "vector": "ZAPADAJĄCY SIĘ / ODWRÓCONY (zakrywanie twarzy, skurcz)",
@@ -13355,10 +13383,10 @@
     "en": "Disillusionment",
     "sourceFile": "Utrata złudzeń (Disillusionment).md",
     "plutchik": {
-      "key": "DISGUST:1+SADNESS:2+SURPRISE:2",
+      "key": "ANGER:1+SADNESS:2+SURPRISE:2",
       "components": [
         {
-          "emotion": "DISGUST",
+          "emotion": "ANGER",
           "level": 1
         },
         {
@@ -13372,7 +13400,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Rozczarowanie z gorzkim Niesmakiem: odkrycie, że zaufanie było błędem."
+      "mixNote": "Bolesne zderzenie z prawdą (Zaskoczenie II + Smutek II) połączone z tarciem, żalem i sarkazmem (Gniew I)."
     },
     "deepGoal": "Zerwać z fałszywym obrazem i stanąć na twardej, choć bolesnej ziemi.",
     "vector": "ODSUWAJĄCY SIĘ / TRZEŹWY (opadnięcie ramion, chłodny wzrok)",
@@ -13932,7 +13960,7 @@
     "en": "Sympathy",
     "sourceFile": "Współczucie (Sympathy).md",
     "plutchik": {
-      "key": "SADNESS:1+TRUST:2",
+      "key": "SADNESS:1+TRUST:1",
       "components": [
         {
           "emotion": "SADNESS",
@@ -13940,12 +13968,12 @@
         },
         {
           "emotion": "TRUST",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Czułe otwarcie na cudzy ból (Zaufanie + zaduma Smutku): gotowość do pomocy."
+      "mixNote": "Powierzchowniejsze i bardziej dystansowe niż Empatia: lekki smutek (Smutek I) i podstawowa życzliwość (Zaufanie I)."
     },
     "deepGoal": "Ulżyć drugiemu człowiekowi i nie zostawić go samego w cierpieniu.",
     "vector": "DO PARTNERA / OSŁANIAJĄCY (miękkie zbliżenie, spokojny głos)",
@@ -14496,8 +14524,16 @@
     "en": "Denial",
     "sourceFile": "Wyparcie (Denial).md",
     "plutchik": {
-      "key": "FEAR:2+SURPRISE:1+TRUST:1",
+      "key": "ANGER:1+DISGUST:1+FEAR:2+SURPRISE:1",
       "components": [
+        {
+          "emotion": "ANGER",
+          "level": 1
+        },
+        {
+          "emotion": "DISGUST",
+          "level": 1
+        },
         {
           "emotion": "FEAR",
           "level": 2
@@ -14505,15 +14541,11 @@
         {
           "emotion": "SURPRISE",
           "level": 1
-        },
-        {
-          "emotion": "TRUST",
-          "level": 1
         }
       ],
-      "kind": "triad",
-      "hasOppositePair": false,
-      "mixNote": "Mechanizm obronny z parą przeciwieństw (Strach + pozorne Zaufanie/Spokój): odmowa przyjęcia prawdy."
+      "kind": "quad",
+      "hasOppositePair": true,
+      "mixNote": "Odmowa przyjęcia prawdy: lęk (Strach II) + mikro-szok (Zaskoczenie I) + aktywny opór „Nie!” (Gniew I) + odpychający niesmak (Wstręt I)."
     },
     "deepGoal": "Utrzymać iluzję bezpieczeństwa, ignorując fakty, które grożą katastrofą.",
     "vector": "SZTYWNO POZOROWANY SPOKÓJ (uśmiech przy zamrożonym oddechu)",
@@ -14640,15 +14672,15 @@
     "en": "Agitation",
     "sourceFile": "Wzburzenie (Agitation).md",
     "plutchik": {
-      "key": "ANGER:2+FEAR:1+SURPRISE:1",
+      "key": "ANGER:1+FEAR:2+SURPRISE:1",
       "components": [
         {
           "emotion": "ANGER",
-          "level": 2
+          "level": 1
         },
         {
           "emotion": "FEAR",
-          "level": 1
+          "level": 2
         },
         {
           "emotion": "SURPRISE",
@@ -14657,7 +14689,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": true,
-      "mixNote": "Rozchwianie równowagi (Gniew + Niepokój + Zaskoczenie): kocioł pod ciśnieniem."
+      "mixNote": "Silne rozedrganie lękowe (Strach II) z wybiciem z rytmu (Zaskoczenie I) i szorstkim tarciem (Gniew I)."
     },
     "deepGoal": "Wyrzucić z siebie nadmiar poruszenia i zmusić otoczenie do reakcji.",
     "vector": "NIEPOKOJNY / RUCHLIWY (krążenie po przestrzeni, gestykulacja)",
@@ -16105,24 +16137,24 @@
     "en": "Envy",
     "sourceFile": "Zawiść (Envy).md",
     "plutchik": {
-      "key": "ANGER:2+DISGUST:1+SADNESS:2",
+      "key": "ANGER:2+ANTICIPATION:2+SADNESS:1",
       "components": [
         {
           "emotion": "ANGER",
           "level": 2
         },
         {
-          "emotion": "DISGUST",
-          "level": 1
+          "emotion": "ANTICIPATION",
+          "level": 2
         },
         {
           "emotion": "SADNESS",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Uraza wobec cudzego dobra (Gniew + Smutek + Niesmak): pragnienie odebrania tego drugiemu."
+      "mixNote": "Gniew na niesprawiedliwość (Gniew II) + pożądliwe parcie ku cudzemu dobru (Oczekiwanie II) + tło własnego braku (Smutek I)."
     },
     "deepGoal": "Wyrównać rachunek: zdobyć to, co ma rywal, albo zepsuć mu smak posiadania.",
     "vector": "DO PARTNERA Z UKRYTYM CIĘCIEM (kwaśny uśmiech, obserwacja z boku)",
@@ -16251,7 +16283,7 @@
     "en": "Jealousy",
     "sourceFile": "Zazdrość (Jealousy).md",
     "plutchik": {
-      "key": "ANGER:2+ANTICIPATION:2+FEAR:2",
+      "key": "ANGER:2+ANTICIPATION:2+DISGUST:1",
       "components": [
         {
           "emotion": "ANGER",
@@ -16262,13 +16294,13 @@
           "level": 2
         },
         {
-          "emotion": "FEAR",
-          "level": 2
+          "emotion": "DISGUST",
+          "level": 1
         }
       ],
       "kind": "triad",
-      "hasOppositePair": true,
-      "mixNote": "Trójkąt zagrożenia (Gniew + Strach przed utratą + Czujność): wrogość wobec rywala."
+      "hasOppositePair": false,
+      "mixNote": "Wrogość wobec rywala (Gniew II) + obsesyjna rywalizacja (Oczekiwanie II) + pogardliwy niesmak (Wstręt I)."
     },
     "deepGoal": "Odzyskać wyłączność i wyeliminować rywala z pola relacji.",
     "vector": "OSTRE OKRĄŻENIE / KONTROLA (wzrok między partnerem a rywalem)",
@@ -16565,7 +16597,7 @@
     "en": "Nervousness",
     "sourceFile": "Zdenerwowanie (Nervousness).md",
     "plutchik": {
-      "key": "ANTICIPATION:1+FEAR:2",
+      "key": "ANTICIPATION:1+FEAR:1",
       "components": [
         {
           "emotion": "ANTICIPATION",
@@ -16573,12 +16605,12 @@
         },
         {
           "emotion": "FEAR",
-          "level": 2
+          "level": 1
         }
       ],
       "kind": "dyad",
       "hasOppositePair": false,
-      "mixNote": "Napięcie przed próbą (Strach + Oczekiwanie): nadmiar adrenaliny bez ujścia."
+      "mixNote": "Wstępne, nieparaliżujące napięcie (Strach I) z lekkim wyczekiwaniem, by próba już minęła (Oczekiwanie I); eskaluje do Strachu."
     },
     "deepGoal": "Przejść przez test lub konfrontację bez rozsypania się.",
     "vector": "DRGAJĄCY / W MIEJSCU (drobne ruchy dłoni, przyspieszony oddech)",
@@ -17703,7 +17735,7 @@
     "en": "Hurt",
     "sourceFile": "Zranienie (Hurt).md",
     "plutchik": {
-      "key": "ANGER:1+SADNESS:2",
+      "key": "ANGER:1+SADNESS:2+SURPRISE:1",
       "components": [
         {
           "emotion": "ANGER",
@@ -17712,11 +17744,15 @@
         {
           "emotion": "SADNESS",
           "level": 2
+        },
+        {
+          "emotion": "SURPRISE",
+          "level": 1
         }
       ],
-      "kind": "dyad",
+      "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Ból po ciosie zadanym przez bliską osobę (Smutek + zadra Gniewu)."
+      "mixNote": "Ból po ciosie od bliskiej osoby (Smutek II) + oskarżycielskie tarcie (Gniew I) + mikro-szok w chwili ciosu (Zaskoczenie I)."
     },
     "deepGoal": "Zasygnalizować ból i zatrzymać partnera, który właśnie przekroczył granicę.",
     "vector": "WYCOFANY / OSŁANIAJĄCY KLATKĘ (krok w tył, dłoń na sercu/żebrach)",
@@ -18600,15 +18636,15 @@
     "en": "Vengeful",
     "sourceFile": "Żądza zemsty (Vengeful).md",
     "plutchik": {
-      "key": "ANGER:3+ANTICIPATION:2+DISGUST:1",
+      "key": "ANGER:2+ANTICIPATION:3+DISGUST:1",
       "components": [
         {
           "emotion": "ANGER",
-          "level": 3
+          "level": 2
         },
         {
           "emotion": "ANTICIPATION",
-          "level": 2
+          "level": 3
         },
         {
           "emotion": "DISGUST",
@@ -18617,7 +18653,7 @@
       ],
       "kind": "triad",
       "hasOppositePair": false,
-      "mixNote": "Chłodno kalkulowana Agresywność (Wściekłość + Oczekiwanie + Odraza): zaplanowany odwet."
+      "mixNote": "Zimna, obsesyjna strategia i planowanie (Oczekiwanie III) napędzane opanowanym gniewem (Gniew II) i pogardliwą niechęcią (Wstręt I)."
     },
     "deepGoal": "Wymierzyć sprawiedliwość własnymi rękami i sprawić, by sprawca zapłacił z nawiązką.",
     "vector": "PROSTO DO PRZODU / LASEROWY (lodowate skupienie, napięte ciało)",
@@ -18937,77 +18973,6 @@
       ],
       "suppressionSigns": [
         "Udawanie, że niczego się nie zauważyło przy jednoczesnym zesztywnieniu karku"
-      ]
-    }
-  },
-  {
-    "id": "plutchik-zaduma",
-    "pl": "Zaduma",
-    "en": "Pensiveness",
-    "isSyntheticPrimary": true,
-    "plutchik": {
-      "key": "SADNESS:1",
-      "components": [
-        {
-          "emotion": "SADNESS",
-          "level": 1
-        }
-      ],
-      "kind": "primary",
-      "hasOppositePair": false,
-      "mixNote": "Pierwszy stopień osi Smutku (Zaduma → Smutek → Rozpacz/Depresja)."
-    },
-    "deepGoal": "Zwolnić tempo i przetrawić cichy brak, zanim zamieni się w ciężar.",
-    "vector": "DO WEWNĄTRZ / SPOWOLNIONY (wzrok w bok lub w dół, miękki wydech)",
-    "actionGroup": "Nurturing",
-    "actionVerbs": [
-      "milczę z tobą",
-      "zatrzymuję się",
-      "zwierzam ci się",
-      "studzę tempo",
-      "wspominam z tobą"
-    ],
-    "relatedIds": [
-      "przygniebienie",
-      "smutek"
-    ],
-    "transitions": {
-      "escalatesTo": [
-        {
-          "pl": "Smutek",
-          "id": "smutek"
-        },
-        {
-          "pl": "Przygnębienie",
-          "id": "przygniebienie"
-        }
-      ],
-      "deescalatesTo": [
-        {
-          "pl": "Spokój",
-          "id": "spokoj"
-        }
-      ]
-    },
-    "thesaurus": {
-      "definition": "Ciche zamyślenie zabarwione lekką nutą braku lub przemijania (pierwszy stopień osi Smutku wg Plutchika).",
-      "physicalSignals": [
-        "Spowolnienie tempa mowy i ruchów",
-        "Spojrzenie odpływające w bok lub w dół, poza rozmówcę",
-        "Cichy, wydłużony wydech",
-        "Podparcie podbródka lub skrzyżowanie dłoni na kolanach"
-      ],
-      "internalSensations": [
-        "Lekki ciężar za mostkiem, wyciszenie tętna"
-      ],
-      "mentalReactions": [
-        "Wracanie myślami do szczegółu, którego brakuje lub który minął"
-      ],
-      "acuteOrLongTerm": [
-        "Skłonność do refleksji i dystansu wobec bieżącego zgiełku"
-      ],
-      "suppressionSigns": [
-        "Szybkie mruganie i wymuszona zmiana tematu przy próbie powrotu do 'tu i teraz'"
       ]
     }
   },
