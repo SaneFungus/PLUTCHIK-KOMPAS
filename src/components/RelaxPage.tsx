@@ -193,33 +193,45 @@ export function RelaxPage({ onClose }: { onClose: () => void }) {
       <PageSection title="Wyjście z emocji (Alba Emoting)">
         <p>
           W metodzie Alba Emoting (Susana Bloch) emocję wywołuje się przez określony oddech,
-          postawę i wyraz twarzy. Tak samo świadomie można z niej wyjść: wrócić do neutralnego
-          oddechu, twarzy i postawy. To tzw. <em>step out</em> — wyjście z emocji.
+          postawę i wyraz twarzy. Bez świadomego wyjścia emocja potrafi zostać w ciele długo po
+          ćwiczeniu — Bloch nazywa to „kacem emocjonalnym”. Dlatego każdą pracę z emocją kończy
+          się <em>step-out</em>: powrotem do neutralnego stanu, spokojnego oddechu i uwagi
+          skierowanej na świat wokół.
         </p>
         <ol className="ml-5 list-decimal space-y-2">
           <li>
-            <strong className="text-ink">Zatrzymaj się.</strong> Stań stabilnie, stopy
-            równolegle na szerokość bioder, ciężar równo na obu nogach.
+            <strong className="text-ink">Postawa.</strong> Stań prosto, stopy równolegle na
+            szerokość bioder. Twarz rozluźniona, oczy otwarte, wzrok prosto przed siebie, na
+            wysokości horyzontu.
           </li>
           <li>
-            <strong className="text-ink">Rozluźnij twarz.</strong> Puść czoło, szczękę i usta.
-            Patrz miękko przed siebie, na wysokości horyzontu.
+            <strong className="text-ink">Oddech.</strong> Wdech nosem, wydech ustami — spokojnie,
+            lekko, bez forsowania. Wdech i wydech mniej więcej tej samej długości.
           </li>
           <li>
-            <strong className="text-ink">Oddychaj spokojnie.</strong> Kilka powolnych, równych
-            oddechów: wdech nosem, wydech ustami, bez zatrzymywania powietrza.
+            <strong className="text-ink">Ręce z oddechem.</strong> Spleć luźno dłonie, ręce
+            proste przed sobą. Z wdechem unoś je szerokim łukiem nad głowę, aż zegniesz łokcie, a
+            dłonie znajdą się za karkiem. Chwila pauzy. Potem wydech przez lekko rozchylone usta
+            (jak przy zdmuchiwaniu świeczki), a ręce opadają razem z wydechem do pozycji
+            wyjściowej. Na końcu ruchu płuca są puste. Zrób to co najmniej 3 razy, uważnie.
           </li>
           <li>
-            <strong className="text-ink">Porusz ciałem.</strong> Z wdechem unieś ręce, z
-            wydechem opuść. Potrząśnij dłońmi i ramionami, zmień pozycję.
+            <strong className="text-ink">Twarz.</strong> Delikatnie pomasuj twarz obiema
+            dłońmi, od środka na zewnątrz.
           </li>
           <li>
-            <strong className="text-ink">Sprawdź.</strong> Ciało jest symetryczne i
-            rozluźnione? Jeśli emocja wraca, powtórz wszystko jeszcze raz.
+            <strong className="text-ink">Całe ciało.</strong> Potrząśnij całym ciałem i zmień
+            pozycję (przejdź się, usiądź, przeciągnij się).
           </li>
         </ol>
+        <p>
+          Im silniejsza była emocja, tym dłużej trwa wyjście. Powtarzaj całość, aż nie zostanie
+          po niej śladu.
+        </p>
         <p className="text-sm text-muted">
-          Jeśli po ćwiczeniu emocja nie mija albo czujesz się źle, powiedz o tym prowadzącemu.
+          Według: Susana Bloch, <em>Alba Emoting: A Scientific Method for Emotional
+          Induction</em>, rozdz. „The Step-Out procedure”. Jeśli po ćwiczeniu emocja nie mija
+          albo czujesz się źle, powiedz o tym prowadzącemu.
         </p>
       </PageSection>
 
