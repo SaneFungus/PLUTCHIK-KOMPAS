@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Compass } from "lucide-react";
 import rawEmotions from "./data/emotions.json";
 import { AxisGrid } from "./components/AxisGrid";
@@ -9,6 +9,7 @@ import {
   type KindFilter,
 } from "./components/MixSearchPanel";
 import { EmotionCardModal } from "./components/EmotionCardModal";
+import { useCardRoute } from "./useCardRoute";
 import type {
   AppMode,
   CardDetailMode,
@@ -18,12 +19,12 @@ import type {
 } from "./types";
 
 const EMOTIONS = rawEmotions as EmotionEntry[];
+const EMOTION_IDS = new Set(EMOTIONS.map((e) => e.id));
 
 export function App() {
   const [appMode, setAppMode] = useState<AppMode>("simple");
   const [selectedAxis, setSelectedAxis] = useState<EmotionId | null>(null);
   const [selectedLevel, setSelectedLevel] = useState<IntensityLevel>(2);
-  const [activeEmotionId, setActiveEmotionId] = useState<string | null>(null);
   const [cardDetailMode, setCardDetailMode] = useState<CardDetailMode>("minimum");
 
   // Advanced mode search states
@@ -31,9 +32,16 @@ export function App() {
   const [query, setQuery] = useState("");
   const [kindFilter, setKindFilter] = useState<KindFilter>("all");
 
+  const isValidId = useCallback((id: string) => EMOTION_IDS.has(id), []);
+  const card = useCardRoute(isValidId);
+
   const activeEmotion = useMemo(
-    () => EMOTIONS.find((e) => e.id === activeEmotionId) ?? null,
-    [activeEmotionId]
+    () => EMOTIONS.find((e) => e.id === card.activeId) ?? null,
+    [card.activeId]
+  );
+  const previousEmotion = useMemo(
+    () => EMOTIONS.find((e) => e.id === card.previousId) ?? null,
+    [card.previousId]
   );
 
   const handleSelectTile = (axisId: EmotionId) => {
@@ -132,7 +140,7 @@ export function App() {
           selectedLevel={selectedLevel}
           onSelectTile={handleSelectTile}
           onSelectLevel={setSelectedLevel}
-          onOpenEmotionById={(id) => setActiveEmotionId(id)}
+          onOpenEmotionById={card.open}
           onFilterByComponent={handleFilterByComponent}
         />
 
@@ -142,7 +150,7 @@ export function App() {
             <p>
               Wybierz emocję z pary przeciwieństw, wskaż natężenie <strong className="text-slate-200">I–III</strong> i otwórz kartę. W trybie{" "}
               <strong className="text-slate-200">Minimum</strong> dostajesz cel, wektor i czasowniki aktywne; w trybie{" "}
-              <strong className="text-amber-300">Maximum</strong> — pełne zachowania z Tezaurusa. Przełącz na{" "}
+              <strong className="text-amber-300">Maximum</strong> — pełne zachowania ze Słownika. Przełącz na{" "}
               <button
                 type="button"
                 onClick={() => setAppMode("advanced")}
@@ -164,7 +172,7 @@ export function App() {
             onClearFilters={handleClearFilters}
             onQueryChange={setQuery}
             onKindFilterChange={setKindFilter}
-            onOpenEmotion={(entry) => setActiveEmotionId(entry.id)}
+            onOpenEmotion={(entry) => card.open(entry.id)}
           />
         )}
       </main>
@@ -175,8 +183,10 @@ export function App() {
         detailMode={cardDetailMode}
         allEmotions={EMOTIONS}
         onChangeDetailMode={setCardDetailMode}
-        onClose={() => setActiveEmotionId(null)}
-        onNavigateToEmotion={(id) => setActiveEmotionId(id)}
+        previousEmotion={previousEmotion}
+        onBack={card.back}
+        onClose={card.close}
+        onNavigateToEmotion={card.open}
       />
     </div>
   );
