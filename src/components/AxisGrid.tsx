@@ -51,24 +51,51 @@ export function AxisGrid({
                   const tileShape = isSelected
                     ? "relative z-10 -mb-[3px] rounded-b-none border-[3px] border-b-0"
                     : `border border-l-[6px] border-line hover:border-line-strong active:scale-[0.98] ${
-                        rowHasSelection ? "mb-2" : ""
+                        rowHasSelection ? "mb-2.5" : ""
                       }`;
+                  const tileBg = `color-mix(in srgb, ${axis.accentHex} ${isSelected ? 18 : 10}%, var(--color-surface))`;
+                  const isLeftTile = axis.id === leftId;
                   return (
                     <button
                       key={axis.id}
                       type="button"
                       onClick={() => onSelectTile(axis.id)}
                       aria-pressed={isSelected}
-                      className={`group relative flex min-h-[80px] flex-col justify-between overflow-hidden rounded-2xl p-3.5 text-left transition-colors ${tileShape}`}
+                      className={`group relative flex min-h-[80px] flex-col justify-between rounded-2xl p-3.5 text-left transition-colors ${
+                        isSelected ? "" : "overflow-hidden"
+                      } ${tileShape}`}
                       style={{
                         // Pasek z lewej w kolorze emocji + delikatne podbarwienie tła.
                         // Wybrany kafelek: ramka w kolorze emocji, wspólna z rozwinięciem.
                         ...(isSelected
                           ? { borderColor: axis.accentHex }
                           : { borderLeftColor: axis.accentHex }),
-                        backgroundColor: `color-mix(in srgb, ${axis.accentHex} ${isSelected ? 18 : 10}%, var(--color-surface))`,
+                        backgroundColor: tileBg,
                       }}
                     >
+                      {isSelected && (
+                        /* Wklęsły łuk (fillet) łączący zakładkę z panelem natężenia */
+                        <svg
+                          aria-hidden="true"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 13 13"
+                          className={`pointer-events-none absolute bottom-0 overflow-visible ${
+                            isLeftTile ? "left-full" : "right-full -scale-x-100"
+                          }`}
+                        >
+                          <path
+                            d="M -1 0 L 1.5 0 A 11.5 11.5 0 0 0 13 11.5 L 13 14 L -1 14 Z"
+                            style={{ fill: tileBg }}
+                          />
+                          <path
+                            d="M 1.5 -0.5 L 1.5 0 A 11.5 11.5 0 0 0 13 11.5 L 13.5 11.5"
+                            fill="none"
+                            strokeWidth="3"
+                            style={{ stroke: axis.accentHex }}
+                          />
+                        </svg>
+                      )}
                       <div className="flex items-start justify-between gap-2">
                         <span
                           className="emo-dot mt-0.5 h-3.5 w-3.5"
