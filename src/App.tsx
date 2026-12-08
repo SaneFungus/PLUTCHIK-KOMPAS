@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CircleHelp, Compass, Moon, Sun, Wind } from "lucide-react";
+import pkg from "../package.json";
 import rawEmotions from "./data/emotions.json";
 import { AxisGrid } from "./components/AxisGrid";
 import {
@@ -11,6 +12,10 @@ import {
 import { EmotionCardModal } from "./components/EmotionCardModal";
 import { AboutPage } from "./components/AboutPage";
 import { RelaxPage } from "./components/RelaxPage";
+import {
+  initReviewerOverlay,
+  type ReviewerAppContext,
+} from "./dev/reviewer-overlay";
 import { useCardRoute } from "./useCardRoute";
 import type {
   AppMode,
@@ -34,6 +39,8 @@ const KOLOR_PASKA: Record<Motyw, string> = { ciemny: "#020617", jasny: "#f1f5f9"
 
 const odczytajMotyw = (): Motyw =>
   document.documentElement.dataset.motyw === "jasny" ? "jasny" : "ciemny";
+
+let reviewerInitialized = false;
 
 export function App() {
   const [appMode, setAppMode] = useState<AppMode>("simple");
@@ -76,6 +83,42 @@ export function App() {
     () => EMOTIONS.find((e) => e.id === card.previousId) ?? null,
     [card.previousId]
   );
+
+  // Kontekst dla trybu recenzenta (rev-mode) — zawsze aktualny bez ponownej inicjalizacji.
+  const reviewerContextRef = useRef<ReviewerAppContext>({});
+  reviewerContextRef.current = {
+    view:
+      card.activeId === PAGE_ABOUT
+        ? PAGE_ABOUT
+        : card.activeId === PAGE_RELAX
+          ? PAGE_RELAX
+          : appMode,
+    subview: activeEmotion
+      ? `${activeEmotion.pl} (${activeEmotion.id}) · ${cardDetailMode}`
+      : selectedAxis
+        ? `${selectedAxis}:${selectedLevel}`
+        : undefined,
+    modals: activeEmotion
+      ? [`emotion:${activeEmotion.id}`]
+      : card.activeId
+        ? [`page:${card.activeId}`]
+        : [],
+    theme: motyw,
+    mode: appMode,
+    cardMode: cardDetailMode,
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined" || reviewerInitialized) return;
+    reviewerInitialized = true;
+    initReviewerOverlay({
+      appName: "Kompas Emocji",
+      appVersion: pkg.version,
+      storagePrefix: "kompas_rev",
+      triggerSelector: "#app-version-btn",
+      getAppContext: () => reviewerContextRef.current,
+    });
+  }, []);
 
   const handleSelectTile = (axisId: EmotionId) => {
     if (selectedAxis === axisId) {
@@ -242,9 +285,17 @@ export function App() {
       </main>
 
       <footer className="border-t border-line">
-        <p className="mx-auto max-w-2xl px-4 py-6 text-center text-sm text-muted">
-          © 2026 Oskar Hamerski · Materiał edukacyjny do użytku na zajęciach akademickich
-        </p>
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-4 text-center text-sm text-muted">
+          <span>© 2026 Oskar Hamerski · Materiał edukacyjny do użytku na zajęciach akademickich</span>
+          <button
+            id="app-version-btn"
+            type="button"
+            aria-label={`Wersja aplikacji ${pkg.version}`}
+            className="inline-flex min-h-[44px] min-w-[44px] select-none touch-manipulation items-center justify-center rounded-lg px-2 font-mono text-xs text-muted/80 hover:text-ink-2"
+          >
+            v{pkg.version}
+          </button>
+        </div>
       </footer>
 
       {card.activeId === PAGE_ABOUT && (
